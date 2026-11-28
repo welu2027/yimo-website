@@ -422,7 +422,7 @@ export default {
       identityWords: ['Youth', 'International', 'Math', 'Olympiad'],
       /* Headline totals across every YIMO so far. */
       impactStats: [
-        { value: '3,300+', label: 'Competitors' },
+        { value: '3,900+', label: 'Participants' },
         { value: '120+', label: 'Countries' },
         { value: '$2,500+', label: 'Awarded in total' },
       ],

@@ -157,6 +157,31 @@
       </div>
       <div class="accordion-stack">
         <details class="accordion" open>
+          <summary>Directors</summary>
+          <div class="staff-grid">
+            <article
+              v-for="member in directors"
+              :key="member.name"
+              class="flip-card"
+              :class="{ flipped: flipped['exec-' + member.name] }"
+              @click="toggleFlip('exec-' + member.name)"
+            >
+              <div class="flip-inner">
+                <div class="flip-front">
+                  <img v-if="member.image" :src="member.image" :alt="member.name" />
+                  <div v-else class="staff-initial">{{ member.name[0] }}</div>
+                  <h3>{{ member.name }}</h3>
+                  <a v-if="member.email" class="staff-email" :href="'mailto:' + member.email" @click.stop>{{ member.email }}</a>
+                </div>
+                <div class="flip-back">
+                  <h3>{{ member.name }}</h3>
+                  <p class="flip-bio">{{ member.bio }}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </details>
+        <details class="accordion" open>
           <summary>Founders + Former Directors</summary>
           <div class="staff-grid">
             <article
@@ -172,31 +197,6 @@
                   <div v-else class="staff-initial">{{ member.name[0] }}</div>
                   <h3>{{ member.name }}</h3>
                   <p v-if="member.role">{{ member.role }}</p>
-                  <a v-if="member.email" class="staff-email" :href="'mailto:' + member.email" @click.stop>{{ member.email }}</a>
-                </div>
-                <div class="flip-back">
-                  <h3>{{ member.name }}</h3>
-                  <p class="flip-bio">{{ member.bio }}</p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </details>
-        <details class="accordion" open>
-          <summary>Directors</summary>
-          <div class="staff-grid">
-            <article
-              v-for="member in directors"
-              :key="member.name"
-              class="flip-card"
-              :class="{ flipped: flipped['exec-' + member.name] }"
-              @click="toggleFlip('exec-' + member.name)"
-            >
-              <div class="flip-inner">
-                <div class="flip-front">
-                  <img v-if="member.image" :src="member.image" :alt="member.name" />
-                  <div v-else class="staff-initial">{{ member.name[0] }}</div>
-                  <h3>{{ member.name }}</h3>
                   <a v-if="member.email" class="staff-email" :href="'mailto:' + member.email" @click.stop>{{ member.email }}</a>
                 </div>
                 <div class="flip-back">
@@ -460,18 +460,18 @@ export default {
         { name: 'Karam Gill', email: 'karam.gill@yimo-official.org', image: '/staff/karamgill.png', bio: 'is a rising 8th grader who is passionate about math and is a 3x AIME qualifier. Outside of math, he enjoys playing basketball, board games, and card games.' },
         { name: 'Rayoon Kim', email: 'rayoon.kim@yimo-official.org', bio: 'is a USAMO qualifier who can be found coordbashing the most diabolical geometry problem. In his free time, he enjoys playing various PvP games, watching murderous media, and listening to Ado, Billie Eilish, and various indie groups.' },
         { name: 'Bryan Bu', email: 'bryan.bu@yimo-official.org', bio: 'Bio coming soon.' },
-        { name: 'Shining Sun', bio: 'is a 6x AIME qualifier and 2x USAJMO qualifier. He also works as a problem writer for national competitions in Nepal. In his free time, he enjoys playing video games and exploring random places with friends.' },
         { name: 'Abhiram Jetty', email: 'abhi.jetty@yimo-official.org', image: '/staff/abhiramjetty.png', bio: 'is a USAJMO qualifier, TXSEF finalist, Thermo Fisher finalist, and AMC 10 Distinguished Honor Roll recipient. As a 9th grader, he likes to play video games, swim, and write math problems for contests like YIMO.' },
+        { name: 'Gonçalo Franco', email: 'goncalo.franco@yimo-official.org', image: '/staff/goncalofranco.jpg', bio: "Gonçalo has won multiple national math and technology olympiads. Currently, he manages his own digital agency and works on multiple projects, including this website's design." },
       ],
       /* Team leads. Each person's team doubles as their role label. */
       staffLeadership: [
         { name: 'Philip Zhang', role: 'Problem Writing', email: 'philip.zhang@yimo-official.org', bio: 'Bio coming soon.' },
         { name: 'Vihaan Vajpeyi', role: 'Problem Writing', email: 'vihaan.vajpeyi@yimo-official.org', image: '/staff/vihaanvajpeyi.png', bio: 'Vihaan is an AIME qualifier with AMC 10 Distinguished Honor Roll and RoboCup Nationals winner who is interested in quantitative finance. In his free time, he enjoys playing video games and learning new math concepts.' },
+        { name: 'Shining Sun', role: 'Problem Writing', bio: 'is a 6x AIME qualifier and 2x USAJMO qualifier. He also works as a problem writer for national competitions in Nepal. In his free time, he enjoys playing video games and exploring random places with friends.' },
         { name: 'Siddh Mistry', role: 'Marketing', email: 'siddh.mistry@yimo-official.org', image: '/staff/siddhmistry.png', bio: 'Siddh Mistry is a high school senior interested in mathematics and computer science. In his free time he likes to watch anime and play sports (coordbashing).' },
         { name: 'Lefteris Demosthenous', role: 'Marketing', email: 'lefteris.demosthenous@yimo-official.org', bio: 'is an AIME qualifier with distinction and a USACO Silver competitive coder. He likes to play piano and lift weights.' },
         { name: 'Daniel Edouard', role: 'Outreach', image: '/staff/danieledouard.png', bio: 'is a Merit-Based Harvard Fellow who has conducted independent computational neuropsychology research under the supervision of a Yale professor. His work sits at the intersection of AI, applied math, and neuroscience, with a focus on developing computational applications for neurodivergent developmental disorders. A frequent presenter at national research conferences, he also serves on the Workshop and Outreach team for NXT Horizon. He is the founder of Les Enfants du Monde, a nonprofit focused on STEM, AI, and entrepreneurship education for youth in the Democratic Republic of the Congo. In his free time, he is an avid tennis and pickleball player and has played violin for six years.' },
         { name: 'Kunal Modi', role: 'Outreach', image: '/staff/kunalmodi.jpeg', bio: 'Student interested in business and entrepreneurship who competes in numerous math competitions, with competitive tennis as a hobby.' },
-        { name: 'Gonçalo Franco', role: 'Technology', email: 'goncalo.franco@yimo-official.org', image: '/staff/goncalofranco.jpg', bio: "Gonçalo has won multiple national math and technology olympiads. Currently, he manages his own digital agency and works on multiple projects, including this website's design." },
         { name: 'Adithya Balakumar', role: 'Chapter', email: 'adithya.b@yimo-official.org', image: '/staff/adithyabalakumar.png', bio: 'is an AIME qualifier (2026) with a Bronze Medal at the Math League International Competition and a state-level robotics innovation award. He loves exploring local parks and drinking matcha.' },
         { name: 'Jonathan Liu', role: 'Chapter', email: 'jonathan.liu@yimo-official.org', image: '/staff/jonathanliu.jpg', bio: 'Bio coming soon.' },
         { name: 'Saahil Jain', role: 'Education', email: 'saahil.jain@yimo-official.org', bio: 'Bio coming soon.' },

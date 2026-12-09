@@ -536,7 +536,8 @@ export default {
       ],
       sponsors: [
         { name: 'HRT', logo: '/hrt-logo.png', href: 'https://www.hudsonrivertrading.com/', tier: 'Platinum' },
-        { name: 'PiMath', logo: '/PiMath-noBG.png', href: 'https://www.paquinmath.org/', tier: 'Silver' },
+        { name: 'PiMath', logo: '/PiMath-noBG.png', href: 'https://www.paquinmath.org/', tier: 'Gold' },
+        { name: 'Areteem Institute', logo: '/areteem-logo.webp', href: 'https://www.areteem.org/', tier: 'Bronze' },
         { name: 'AoPS', logo: '/aops-logo.png', href: 'https://artofproblemsolving.com/', tier: 'Bronze' },
         { name: 'Cloudzy', logo: '/cloudzy-logo.svg', href: 'https://cloudzy.com/', tier: 'Bronze' },
       ],

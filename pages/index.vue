@@ -154,7 +154,7 @@
     <section id="people" class="content-band">
       <div class="band-heading">
         <h2>Staff</h2>
-        <p>For staff inquiries: <a href="mailto:staff@yimo-official.org">staff@yimo-official.org</a></p>
+        <p>For staff inquiries: <a class="staff-contact-link" href="mailto:staff@yimo-official.org">staff@yimo-official.org</a></p>
       </div>
       <div class="accordion-stack">
         <details class="accordion" open>
@@ -1425,6 +1425,10 @@ export default {
 }
 
 /* @click.stop on the link keeps the card from flipping back mid-click. */
+.staff-contact-link {
+  color: var(--accent-soft);
+}
+
 .staff-email {
   display: block;
   margin-top: 0.6rem;

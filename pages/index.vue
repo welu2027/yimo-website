@@ -154,6 +154,7 @@
     <section id="people" class="content-band">
       <div class="band-heading">
         <h2>Staff</h2>
+        <p>For staff inquiries: <a href="mailto:staff@yimo-official.org">staff@yimo-official.org</a></p>
       </div>
       <div class="accordion-stack">
         <details class="accordion" open>

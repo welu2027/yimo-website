@@ -76,6 +76,22 @@
         </div>
       </div>
     </section>
+
+    <section id="first-chapters-challenge">
+      <h2>First Chapters Challenge</h2>
+      <div class="challenge-table-wrap" tabindex="0" role="region" aria-label="Challenge standings">
+        <table class="challenge-table">
+          <thead>
+            <tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Problems missed</th><th scope="col">Sum of valid interval scores</th><th scope="col">Final score</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in challengeResults" :key="row[1]">
+              <td v-for="(value, column) in row" :key="column">{{ value }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -86,6 +102,35 @@ export default {
       /* Country picked on the map; null until the visitor chooses one. */
       selectedCountry: null,
       showList: false,
+      challengeResults: [
+        [1, "Hysilens' Whale Pods", 1, '18', '56'],
+        [2, 'Team Gavin Chen', 4, '13', '368'],
+        [3, 'милана максим алиби ляйсан', 6, '7', '1,088'],
+        [4, 'Team 67', 7, '8', '2,304'],
+        [5, 'Three Musketeers', 8, '13', '5,888'],
+        [6, '10А (вась)', 10, '3', '13,312'],
+        [6, '11 б', 10, '3', '13,312'],
+        [8, 'Pythagoras', 10, '4', '14,336'],
+        [9, 'Team A', 11, '2', '24,576'],
+        [10, 'Team G', 12, '1', '45,056'],
+        [10, 'Team E', 12, '1', '45,056'],
+        [10, 'Team JAHAZ', 12, '1', '45,056'],
+        [10, 'Team I, the ultimate rizzlers', 12, '1', '45,056'],
+        [14, 'ARCA', 12, '2', '49,152'],
+        [14, 'Musa, Rowan', 12, '2', '49,152'],
+        [16, 'Team D', 12, '3', '53,248'],
+        [17, 'Thu, May, Thurain', 11, '19', '59,392'],
+        [18, 'Team c', 13, '0', '81,920'],
+        [18, 'F', 13, '0', '81,920'],
+        [18, 'Team H', 13, '0', '81,920'],
+        [18, 'Wai Yan Tun', 13, '0', '81,920'],
+        [18, 'Theresa & Emmy', 13, '0', '81,920'],
+        [18, 'Pyi Thit & Zinnia', 13, '0', '81,920'],
+        [24, 'Arular', 0, '120,025', '120,035'],
+        [25, 'MayaStellaLaurie', 11, '101', '227,328'],
+        [26, 'The Mathiest Guys', 10, '10³⁰ + 11', '1,024 × 10³⁰ + 21,504'],
+        [27, 'Skyfall', 3, '10⁹⁵ + 32', '8 × 10⁹⁵ + 336'],
+      ],
       /* Chapters grouped by country, most chapters first. Generated from the
          chapter tracker; `continent` only drives the continent count in the
          stats row. */
@@ -624,5 +669,30 @@ export default {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
+}
+.challenge-table-wrap {
+  overflow-x: auto;
+}
+
+.challenge-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.challenge-table th,
+.challenge-table td {
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.challenge-table th {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.challenge-table td:last-child {
+  white-space: nowrap;
 }
 </style>

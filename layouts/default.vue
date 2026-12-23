@@ -13,27 +13,17 @@
         <img src="/yimo-logo-gold.png" alt="YIMO" />
         <span class="nav-brand-name">YIMO</span>
       </nuxt-link>
-      <div ref="menu" class="nav-dropdown nav-links">
-        <button
-          type="button"
-          class="nav-dropdown-btn"
-          :class="{ active: menuOpen }"
-          aria-haspopup="true"
-          :aria-expanded="menuOpen ? 'true' : 'false'"
-          @click="menuOpen = !menuOpen"
-        >
-          Menu
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" :style="{ transform: menuOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div v-show="menuOpen" class="nav-dropdown-menu" style="min-width: 11rem;" @click="menuOpen = false">
-          <nuxt-link to="/archive" class="nav-dropdown-item">Archive</nuxt-link>
-          <a href="https://graphwar.yimo-official.org" class="nav-dropdown-item">Graphwar</a>
-          <a href="/#format" class="nav-dropdown-item">Format</a>
-          <a href="/#people" class="nav-dropdown-item">Staff</a>
-          <a href="/#faq" class="nav-dropdown-item">FAQ</a>
-          <a href="/#sponsors" class="nav-dropdown-item">Sponsors</a>
-          <a href="/#contact" class="nav-dropdown-item">Contact</a>
-        </div>
+      <!-- IMPORTANT: DO NOT CHANGE, REMOVE, HIDE, OR RESTRUCTURE THE CHAPTERS LINK OR ROUTE.
+           The Chapters section has disappeared twice already. Keep it directly visible in navigation. -->
+      <div class="nav-links">
+        <nuxt-link to="/archive" class="nav-link" style="font-weight:800;">Archive</nuxt-link>
+        <nuxt-link to="/chapters" class="nav-link nav-chapters" style="font-weight:800;">Chapters</nuxt-link>
+        <a href="https://graphwar.yimo-official.org" class="nav-link">Graphwar</a>
+        <a href="/#format" class="nav-link">Format</a>
+        <a href="/#people" class="nav-link">Staff</a>
+        <a href="/#faq" class="nav-link">FAQ</a>
+        <a href="/#sponsors" class="nav-link">Sponsors</a>
+        <a href="/#contact" class="nav-link">Contact</a>
       </div>
       <div class="nav-right">
         <a href="https://shop.yimo-official.org/" class="nav-link">Merch</a>
@@ -56,30 +46,9 @@
 <script>
 export default {
   data() {
-    return { isReady: false, menuOpen: false };
-  },
-  watch: {
-    $route() {
-      this.menuOpen = false;
-    },
-  },
-  beforeDestroy() {
-    document.removeEventListener('click', this.onDocClick);
-    document.removeEventListener('keydown', this.onKeydown);
-  },
-  methods: {
-    onDocClick(e) {
-      if (this.menuOpen && this.$refs.menu && !this.$refs.menu.contains(e.target)) {
-        this.menuOpen = false;
-      }
-    },
-    onKeydown(e) {
-      if (e.key === 'Escape') this.menuOpen = false;
-    },
+    return { isReady: false };
   },
   mounted() {
-    document.addEventListener('click', this.onDocClick);
-    document.addEventListener('keydown', this.onKeydown);
     // Wait a frame so the browser has actually painted the opacity:0 state
     // before we transition it, then reveal the app with a soft fade instead
     // of a hard pop the instant Vue finishes mounting.
@@ -93,6 +62,11 @@ export default {
 </script>
 
 <style scoped>
+@media (max-width: 1200px) {
+  .nav { height: auto; min-height: 60px; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.5rem 1rem; }
+  .nav-links { order: 1; flex-basis: 100%; flex-wrap: wrap; margin-left: 0; }
+  .nav-right { gap: 0.25rem; }
+}
 .app-shell {
   opacity: 0;
   transition: opacity 0.35s ease;

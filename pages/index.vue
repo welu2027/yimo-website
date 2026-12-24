@@ -466,6 +466,7 @@ export default {
       ],
       /* Team leads. Each person's team doubles as their role label. */
       staffLeadership: [
+        { name: 'Lucca Goulart Saldanha', role: 'Technology Lead', email: 'lucca.saldanha@yimo-official.org', image: '/staff/luccasaldanha.jpg', bio: 'Lucca develops digital projects and explores new technologies daily through his digital agency. He also helps build and improve this website.' },
         { name: 'Philip Zhang', role: 'Problem Writing', email: 'philip.zhang@yimo-official.org', bio: 'Bio coming soon.' },
         { name: 'Vihaan Vajpeyi', role: 'Problem Writing', email: 'vihaan.vajpeyi@yimo-official.org', image: '/staff/vihaanvajpeyi.png', bio: 'Vihaan is an AIME qualifier with AMC 10 Distinguished Honor Roll and RoboCup Nationals winner who is interested in quantitative finance. In his free time, he enjoys playing video games and learning new math concepts.' },
         { name: 'Shining Sun', role: 'Problem Writing', bio: 'is a 6x AIME qualifier and 2x USAJMO qualifier. He also works as a problem writer for national competitions in Nepal. In his free time, he enjoys playing video games and exploring random places with friends.' },
